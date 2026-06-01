@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(node --experimental-strip-types verify.mts)",
+      "Bash(curl -s -D- -o /dev/null -H \"Origin: http://localhost:5173\" \"https://export.arxiv.org/api/query?id_list=1706.03762\")",
+      "Bash(curl -s -D- -o /dev/null -H \"Origin: http://localhost:5173\" \"https://api.semanticscholar.org/graph/v1/paper/arXiv:1706.03762?fields=title,year\")",
+      "Bash(curl -s -H \"Origin: http://localhost:5173\" \"https://api.openalex.org/works/https://doi.org/10.48550/arXiv.1706.03762\")",
+      "Bash(curl -s \"https://api.openalex.org/works/doi:10.48550/arXiv.1706.03762\")",
+      "Bash(curl -s \"https://api.openalex.org/works?filter=doi:10.48550/arxiv.1706.03762\")",
+      "Bash(python3 -c \"import sys,json;d=json.load\\(sys.stdin\\);print\\('count',d['meta']['count']\\);print\\(d['results'][0]['display_name'] if d['results'] else 'none'\\)\")",
+      "Bash(curl -s \"https://api.openalex.org/works?search=arXiv:1706.03762&per_page=1\")",
+      "Bash(python3 -c \"import sys,json;d=json.load\\(sys.stdin\\);print\\(d['results'][0]['display_name'] if d['results'] else 'none'\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node -e 'const fs=require\\(\"fs\"\\);const c=fs.readFileSync\\(\"node_modules/pdfjs-dist/web/pdf_viewer.css\",\"utf8\"\\);const i=c.indexOf\\(\".textLayer\"\\);console.log\\(c.slice\\(i,i+260\\)\\);')",
+      "Bash(node -e \"const fs=require\\('fs'\\);const c=fs.readFileSync\\('src/components/PaperForm.tsx','utf8'\\);const lines=c.split\\('\\\\n'\\);[188,189,190,191,192,193,194].forEach\\(i=>console.log\\(i+1,JSON.stringify\\(lines[i]\\)\\)\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      Helvetica, Arial, sans-serif;
+  }
+
+  /* Visible focus rings for keyboard users everywhere. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-1 ring-offset-white;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium
+      transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed
+      disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+      placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-1
+      focus:ring-brand-500;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+}
+
+/* Lightweight markdown styling (no typography plugin needed). */
+.prose-rd {
+  @apply text-sm leading-relaxed text-slate-700;
+}
+.prose-rd > :first-child {
+  margin-top: 0;
+}
+.prose-rd > :last-child {
+  margin-bottom: 0;
+}
+.prose-rd h1 {
+  @apply mb-2 mt-4 text-lg font-bold text-slate-900;
+}
+.prose-rd h2 {
+  @apply mb-2 mt-4 text-base font-bold text-slate-900;
+}
+.prose-rd h3 {
+  @apply mb-1 mt-3 text-sm font-semibold text-slate-900;
+}
+.prose-rd p {
+  @apply my-2;
+}
+.prose-rd ul {
+  @apply my-2 list-disc pl-5;
+}
+.prose-rd ol {
+  @apply my-2 list-decimal pl-5;
+}
+.prose-rd li {
+  @apply my-0.5;
+}
+.prose-rd a {
+  @apply text-brand-600 underline underline-offset-2 hover:text-brand-700;
+}
+.prose-rd code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] text-slate-800;
+}
+.prose-rd pre {
+  @apply my-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100;
+}
+.prose-rd pre code {
+  @apply bg-transparent p-0 text-slate-100;
+}
+.prose-rd blockquote {
+  @apply my-2 border-l-4 border-slate-200 pl-3 italic text-slate-500;
+}
+.prose-rd table {
+  @apply my-2 w-full border-collapse text-left text-xs;
+}
+.prose-rd th,
+.prose-rd td {
+  @apply border border-slate-200 px-2 py-1;
+}
+.prose-rd hr {
+  @apply my-3 border-slate-200;
+}
+
+/* pdf.js text layer (trimmed from pdfjs-dist/web/pdf_viewer.css) — positions
+   the transparent, selectable text over the rendered canvas so we can capture
+   text selections for highlighting. Spans are positioned inline by pdf.js using
+   the --scale-factor variable we set on the container. */
+.textLayer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 1;
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+.textLayer ::selection {
+  background: rgba(53, 99, 255, 0.3);
+}
+.textLayer br::selection {
+  background: transparent;
+}
+.textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+}
+
+/* Thin, unobtrusive scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
